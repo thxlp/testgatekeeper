@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <!-- แสดงเมื่อยังไม่ได้ login -->
+    <section id="auth-section">
+      <h1 id="form-title">เข้าสู่ระบบ</h1>
+      <p id="config-warning" class="warning hidden">
+        ⚠️ ยังไม่ได้ตั้งค่า Supabase — กรุณาตั้ง SUPABASE_URL และ SUPABASE_ANON_KEY (ดูวิธีใน README)
+      </p>
+      <form id="auth-form">
+        <label>
+          อีเมล
+          <input type="email" id="email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label>
+          รหัสผ่าน
+          <input type="password" id="password" required autocomplete="current-password" minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร">
+        </label>
+        <button type="submit" id="submit-btn">เข้าสู่ระบบ</button>
+      </form>
+      <p id="message" class="message hidden"></p>
+      <p class="toggle-text">
+        <span id="toggle-label">ยังไม่มีบัญชี?</span>
+        <a href="#" id="toggle-mode">สมัครสมาชิก</a>
+      </p>
+    </section>
+
+    <!-- แสดงเมื่อ login แล้ว -->
+    <section id="user-section" class="hidden">
+      <h1>ยินดีต้อนรับ 🎉</h1>
+      <p>คุณเข้าสู่ระบบด้วยอีเมล</p>
+      <p id="user-email" class="user-email"></p>
+      <button id="logout-btn" class="secondary">ออกจากระบบ</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
